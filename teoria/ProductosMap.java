@@ -30,13 +30,43 @@ public class ProductosMap {
 				case 3 -> buscarProducto(scanner, productos);
 				case 4 -> modificarPrecioProducto(scanner, productos);
 				case 5 -> eliminarProducto(scanner, productos);
-				case 6 -> System.out.println("Opción 8");
-				case 7 -> System.out.println("Opción 7");
+				case 6 -> mostrarProductoMasCaroYMasBarato(productos);
+				case 7 -> System.out.printf("El precio medio de todos los productos es %.2f%n", calcularValorMedio(productos) );
 				case 8 -> scanner.close();
 				default -> System.out.println("Opción incorrecta");
 			}
 		} while (opcion != 8);
 	
+	}
+	
+	public static void mostrarProductoMasCaroYMasBarato(Map<String,Double> productos){
+		Set<String> nombreProductos = productos.keySet();
+		double precioMasCaro     = 0;
+		String productoMasCaro   = null;
+		double precioMasBarato   = 100_000_000;
+		String productoMasBarato = null;
+		
+		for (String nombreProducto : nombreProductos){
+			if (productos.get(nombreProducto) > precioMasCaro){
+				precioMasCaro = productos.get(nombreProducto);
+				productoMasCaro = nombreProducto;
+			}
+			if (productos.get(nombreProducto) < precioMasBarato){
+				precioMasBarato = productos.get(nombreProducto);
+				productoMasBarato = nombreProducto;
+			}
+		}
+		System.out.printf("El producto más caro es %S y su precio es %.2f%n", productoMasCaro, precioMasCaro);
+		System.out.printf("El producto más bararto es %S y su precio es %.2f%n", productoMasBarato, precioMasBarato);
+
+	}
+	
+	public static double calcularValorMedio(Map<String,Double> productos) {
+		Collection<Double> precios = productos.values();
+		double suma = 0;
+		for (double precio : precios)
+			suma += precio;
+		return suma / precios.size();
 	}
 	
 	public static void eliminarProducto(Scanner scanner, Map<String,Double> productos) {
