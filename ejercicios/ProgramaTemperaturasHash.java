@@ -12,7 +12,7 @@ El programa deberá mostrar un menú con las siguientes opciones:
 Condiciones:
 - Utilizar Map<String, Double> y HashMap.
 - Inicializar el diccionario con Map.of().
-- Utilizar los métodos put(), get(), containsKey() y entrySet().
+- Utilizar los métodos put(), get(), containsKey() y entrySet() o keySet().
 - Organizar las operaciones mediante métodos independientes.
 */
 
@@ -20,25 +20,44 @@ Condiciones:
 import java.util.Map;
 import java.util.HashMap;
 import java.util.Scanner;
-
+import java.util.Set;
 public class ProgramaTemperaturasHash {
 
     // Mostrar todas las ciudades y sus temperaturas
     public static void mostrarTemperaturas(Map<String, Double> temperaturas) {
-
-        //código
+        //System.out.println(temperaturas);
+        Set<String> claves = temperaturas.keySet();
+        //System.out.println(claves);
+        System.out.println("\n--Ciudades/Temperaturas--");
+        for (String clave : claves){
+			double valor = temperaturas.get(clave);
+			System.out.printf("%-13S%5.2f%n", clave, valor);
+		}
     }
 
     // Consultar la temperatura de una ciudad
     public static void consultarTemperatura(Map<String, Double> temperaturas,
                                             String ciudad) {
-
+		Double temperatura = temperaturas.get(ciudad);
+		if (temperatura != null)
+			System.out.printf("La Tª de %S es %.2f ºC%n", ciudad, temperatura);
+		else
+			System.out.println("Esa ciudad no está registrada");
         //código
     }
 
     // Mostrar la ciudad con mayor temperatura
     public static void mostrarTemperaturaMaxima(Map<String, Double> temperaturas) {
-
+		double temperaturaMax = -273; //cero kelvin
+		Set<String> ciudades = temperaturas.keySet();
+		String ciudadTMaxima = null;
+		for (String ciudad : ciudades) {
+			if (temperaturaMax < temperaturas.get(ciudad)) {
+				temperaturaMax = temperaturas.get(ciudad);
+				ciudadTMaxima  = ciudad;
+			}
+		}
+		System.out.printf("La ciduad con mayor Tª es %S y su valor es %.2f%n", ciudadTMaxima, temperaturaMax);
      //código
     }
 
@@ -116,7 +135,7 @@ public class ProgramaTemperaturasHash {
                 default -> System.out.println("Opción incorrecta.");
             }
 
-        } while (//código);
+        } while (opcion != 6);
 
         teclado.close();
     }

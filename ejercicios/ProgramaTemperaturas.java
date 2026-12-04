@@ -16,6 +16,9 @@ por lo que no permiten añadir ni eliminar elementos.
 import java.util.Scanner;
 import java.util.Set;
 import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+import java.util.ArrayList;
 public class ProgramaTemperaturas {
 
     public static void main(String[] args) {
@@ -65,6 +68,11 @@ public class ProgramaTemperaturas {
 			
 		//otra forma, definir una List<Double> vacía, recorrer el Set y rellenar la lista
 		//ordenamos simplemento con Collections.sort(...) y mostramos con sout(lista)
+		//al final no hace falta, porque el constructor de ArrayList se traga el Set
+		List<String> listaTemperaturas = new ArrayList(temperaturas);
+		System.out.println(listaTemperaturas);
+		Collections.sort(listaTemperaturas);
+		System.out.println(listaTemperaturas);
         teclado.close();
     }
 }
